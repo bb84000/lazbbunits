@@ -1,0 +1,35 @@
+AboutBox and UpdateDlg usage
+
+The dialog boxes are added to an application to give some information about an application (AboutBox) and allow an automatic update when a new version is issued (UpdateDlg). 
+lazbbaboutdlg and lazbbupdatedlg units must be added to application's uses. The units have an initialization section, they don't need to be added to the "lpr" code.
+
+The application must have a github repository and a proper versioning scheme to work with the units. Their code can be modified freely to work with other repositoru types, but there is no support for this.
+
+Some variables have to be set for a proper behaviour : 
+
+AboutBox 
+UrlLWebSite (string) : Author web site URL
+UrlSourceCode (string) : Application page URL
+ChkVerURL (string) : Github Last version page or Github Last version api page URL
+autoUpdate (Boolean) : enable auto update on Aboutbox new version click
+Version (String) : Application version;
+LProductName.Caption (String) : Application name 
+LCopyright.Caption (String) : Copyright infos
+Width (Integer) : Resize the box if displayed infos are too large
+Image1.Picture (Picture) : Application icon
+ProgName (String) : Program name
+LastUpdate (TDateTime) : Last update string
+LastVersion (String) : Last Version string
+LUpdate.Hint (String) : Last update date
+NewVersion (Boolean) : New version exists
+
+UpdateDlg
+ChkVerURL (String) : Same as AboutBox
+ProgName (String) : Same as AboutBox;
+NewVersion (Boolean): Same as AboutBox
+UrlInstall (string) : Install Sip file URL
+ExeInstall (String) : Install.exe file name
+
+Translate (TbbInifile) : Captions translation can be done in  the main application language files
+
+Please see examples of units use in my applications on Github

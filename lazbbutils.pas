@@ -2,6 +2,7 @@
  Unité lazbbutils : cross platform utilities
  bb - sdtp - june 2024
  - 24/06/2024 : added SSL not installed error translation
+ - 15/10/2025 : Aded idHttp errors translation
 *******************************************************************************}
 
 unit lazbbutils;
@@ -50,6 +51,7 @@ type
   procedure CropBitmap(InImgList:TImageList; OutBitMap : TBitmap; index, ListIndex: integer);
   procedure ResPngToGlyph(Instance: THandle; ResName: string; glyph: Tbitmap);
   function TranslateHttpErrorMsg(ErrMsg: string; HttpErrMsgs: array of string):string;
+  function TranslateidHttpErrorMsg(ErrMsg: string; idHttpErrMsgs: array of string):string;
   function BoolToString(b: boolean): string;
   function StringToBool(s: string): boolean;
   function StringToInt(s: string): Integer;
@@ -407,6 +409,36 @@ begin
   end;
 end;
 
+function TranslateIdHttpErrorMsg(ErrMsg: string; idHttpErrMsgs: array of string):string;
+begin
+   result:= ErrMsg;
+  if length(ErrMsg) > 0 then
+  try
+    // Could not load SSL library;
+    if Pos('Could not load SSL library', ErrMsg)=1 then
+    begin
+      if length(idHttpErrMsgs[0])>0 then result:= idHttpErrMsgs[0];
+      exit;
+    end;
+    // Unknown Protocol
+    if Pos('Unknown Protocol', ErrMsg)=1 then
+    begin
+      if length(idHttpErrMsgs[1])>0 then result:= idHttpErrMsgs[1];
+      exit;
+    end;
+    //Socket Error # 11001 Host not found
+    if Pos('Socket Error # 11001', ErrMsg)=1 then
+    begin
+      if length(idHttpErrMsgs[2])>0 then result:= idHttpErrMsgs[2];
+      exit;
+    end;
+    // Unknown error
+    if length(idHttpErrMsgs[3])>0 then result:= Format(idHttpErrMsgs[3], [ErrMsg]);
+  except
+  end;
+
+end;
+
 // Translation HTTP and Socket error messages
 // HttpErrMsgs : array of translated messages done by application
 // If there are variables, extract them to use in the translated messages
@@ -420,7 +452,7 @@ begin
   result:= ErrMsg;
   if length(ErrMsg) > 0 then
   try
-    // HttpClient errors
+    // fpHttpClient errors
     //SErrInvalidProtocol='Invalid protocol : "%s"';
     if Pos('Invalid protocol :', ErrMsg)=1 then
     begin

@@ -6,11 +6,11 @@ object AboutDlg: TAboutDlg
   BorderStyle = bsDialog
   ClientHeight = 208
   ClientWidth = 350
+  Position = poMainFormCenter
+  LCLVersion = '4.2.0.0'
   OnActivate = FormActivate
   OnChangeBounds = FormChangeBounds
   OnCreate = FormCreate
-  Position = poMainFormCenter
-  LCLVersion = '3.4.0.0'
   object PnlDesc: TPanel
     Left = 7
     Height = 152
@@ -21,6 +21,7 @@ object AboutDlg: TAboutDlg
     ClientHeight = 152
     ClientWidth = 336
     TabOrder = 0
+    OnClick = PnlDescClick
     object Image1: TImage
       Left = 10
       Height = 34

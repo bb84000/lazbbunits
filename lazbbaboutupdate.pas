@@ -75,9 +75,6 @@ implementation
 function TAboutBox.ChkNewVersion(url: string=''): string;
 var
   MyHTTPCli: TFPHTTPClient;
-  spage: string;
-  stagurl: string;
-  titlebeg, titleend: Integer;
   A: TStringArray;
   sl: TStringList;
   s: string;

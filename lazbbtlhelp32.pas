@@ -15,7 +15,9 @@ interface
 uses windows;
 
 const
-  MAX_MODULE_NAME32   = 255; 
+  kernel32 = 'kernel32.dll';
+
+  MAX_MODULE_NAME32   = 255;
   HF32_DEFAULT        = 1;
   HF32_SHARED         = 2;
   LF32_FIXED          = $1;
@@ -158,61 +160,40 @@ type
 {$ENDIF UNICODE}          
 
 
-function Heap32First(var lphe: HEAPENTRY32; th32ProcessID: DWORD; th32HeapID: ULONG_PTR): BOOL; stdcall;
-function Heap32ListFirst(hSnapshot: HANDLE; var lphl: HEAPLIST32): BOOL; stdcall;
-function Heap32ListNext(hSnapshot: HANDLE; var lphl: HEAPLIST32): BOOL; stdcall;
-function Heap32Next(var lphe: HEAPENTRY32): BOOL; stdcall;
-function Module32First(hSnapshot: HANDLE; var lpme: MODULEENTRY32): BOOL; stdcall; //always ANSI!
-function Module32FirstW(hSnapshot: HANDLE; var lpme: MODULEENTRY32W): BOOL; stdcall;
-function Module32Next(hSnapshot: HANDLE; var lpme: MODULEENTRY32): BOOL; stdcall; //always ANSI!
-function Module32NextW(hSnapshot: HANDLE; var lpme: MODULEENTRY32W): BOOL; stdcall;
-function Process32First(hSnapshot: HANDLE; var lppe: PROCESSENTRY32): BOOL; stdcall;//always ANSI!
-function Process32FirstW(hSnapshot: HANDLE; var lppe: PROCESSENTRY32W): BOOL; stdcall;
-function Process32Next(hSnapshot: HANDLE; var lppe: PROCESSENTRY32): BOOL; stdcall; //always ANSI!
-function Process32NextW(hSnapshot: HANDLE; var lppe: PROCESSENTRY32W): BOOL; stdcall;
-function Thread32First(hSnapshot: HANDLE; var lpte: THREADENTRY32): BOOL; stdcall;
-function Thread32Next(hSnapshot: HANDLE; var lpte: THREADENTRY32): BOOL; stdcall;
-function Toolhelp32ReadProcessMemory(th32ProcessID: DWORD; lpBaseAddress: LPCVOID;
-         lpBuffer: LPVOID; cbRead: DWORD; lpNumberOfBytesRead: LPDWORD): BOOL; stdcall;
-function CreateToolhelp32Snapshot(dwFlags, th32ProcessID: DWORD): HANDLE; stdcall;
 
-implementation
-
-const
-  kernel32 = 'kernel32.dll';
-
-function Heap32First(var lphe: HEAPENTRY32; th32ProcessID: DWORD; th32HeapID: ULONG_PTR): BOOL; stdcall;
-         external kernel32 name 'Heap32First';
+function Heap32First(var lphe: HEAPENTRY32; th32ProcessID: DWORD; th32HeapID: ULONG_PTR): BOOL;
+         stdcall; external kernel32 name 'Heap32First';
 function Heap32ListFirst(hSnapshot: HANDLE; var lphl: HEAPLIST32): BOOL; stdcall;
          external kernel32 name 'Heap32ListFirst';
 function Heap32ListNext(hSnapshot: HANDLE; var lphl: HEAPLIST32): BOOL; stdcall;
          external kernel32 name 'Heap32ListNext';
-function Heap32Next(var lphe: HEAPENTRY32): BOOL; stdcall;
-         external kernel32 name 'Heap32Next';
+function Heap32Next(var lphe: HEAPENTRY32): BOOL; stdcall;  external kernel32 name 'Heap32Next';
 function Module32First(hSnapshot: HANDLE; var lpme: MODULEENTRY32): BOOL; stdcall;
-           external kernel32 name 'Module32First'; //ANSI
+         external kernel32 name 'Module32First';                                    //ANSI
 function Module32FirstW(hSnapshot: HANDLE; var lpme: MODULEENTRY32W): BOOL; stdcall;
-           external kernel32 name 'Module32FirstW';
-function Process32Next(hSnapshot: HANDLE; var lppe: PROCESSENTRY32): BOOL; stdcall;
-           external kernel32 name 'Process32Next';  //ANSI
-function Module32NextW(hSnapshot: HANDLE; var lpme: MODULEENTRY32W): BOOL; stdcall;
-           external kernel32 name 'Module32NextW';
-function Process32First(hSnapshot: HANDLE; var lppe: PROCESSENTRY32): BOOL; stdcall;
-           external kernel32 name 'Process32First'; //ANSI
-function Process32FirstW(hSnapshot: HANDLE; var lppe: PROCESSENTRY32W): BOOL; stdcall;
-           external kernel32 name 'Process32FirstW';
+         external kernel32 name 'Module32FirstW';
 function Module32Next(hSnapshot: HANDLE; var lpme: MODULEENTRY32): BOOL; stdcall;
-           external kernel32 name 'Module32Next'; //ANSI
+         external kernel32 name 'Module32Next';                                     //ANSI!
+function Module32NextW(hSnapshot: HANDLE; var lpme: MODULEENTRY32W): BOOL; stdcall;
+         external kernel32 name 'Module32NextW';
+function Process32First(hSnapshot: HANDLE; var lppe: PROCESSENTRY32): BOOL; stdcall;
+         external kernel32 name 'Process32First';                                   //ANSI!
+function Process32FirstW(hSnapshot: HANDLE; var lppe: PROCESSENTRY32W): BOOL; stdcall;
+         external kernel32 name 'Process32FirstW';
+function Process32Next(hSnapshot: HANDLE; var lppe: PROCESSENTRY32): BOOL; stdcall;
+         external kernel32 name 'Process32Next';                                    //ANSI!
 function Process32NextW(hSnapshot: HANDLE; var lppe: PROCESSENTRY32W): BOOL; stdcall;
-           external kernel32 name 'Process32NextW';
+         external kernel32 name 'Process32NextW';
 function Thread32First(hSnapshot: HANDLE; var lpte: THREADENTRY32): BOOL; stdcall;
-           external kernel32 name 'Thread32First';
+         external kernel32 name 'Thread32First';
 function Thread32Next(hSnapshot: HANDLE; var lpte: THREADENTRY32): BOOL; stdcall;
-           external kernel32 name 'Thread32Next';
+         external kernel32 name 'Thread32Next';
 function Toolhelp32ReadProcessMemory(th32ProcessID: DWORD; lpBaseAddress: LPCVOID;
-  lpBuffer: LPVOID; cbRead: DWORD; lpNumberOfBytesRead: LPDWORD): BOOL; stdcall;
-           external kernel32 name 'Toolhelp32ReadProcessMemory';
+         lpBuffer: LPVOID; cbRead: DWORD; lpNumberOfBytesRead: LPDWORD): BOOL; stdcall;
+          external kernel32 name 'Toolhelp32ReadProcessMemory';
 function CreateToolhelp32Snapshot(dwFlags, th32ProcessID: DWORD): HANDLE; stdcall;
          external kernel32 name 'CreateToolhelp32Snapshot';
+
+implementation
 
 end.
